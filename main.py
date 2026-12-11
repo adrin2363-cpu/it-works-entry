@@ -1,3 +1,5 @@
+"""Write the one-line entry to the repository and grader output locations."""
+
 from pathlib import Path
 import os
 
@@ -6,7 +8,7 @@ REPO_OUTPUT = Path(__file__).resolve().parent / "output" / "entry.txt"
 GRADER_OUTPUT = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output") / "entry.txt"
 
 
-def write_or_verify(file_path):
+def write_or_verify(file_path: Path) -> None:
     try:
         file_path.write_text(LINE, encoding="utf-8", newline="")
     except OSError as write_error:
